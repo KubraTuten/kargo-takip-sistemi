@@ -39,7 +39,7 @@ namespace KargoTakip.Formlar
             Button btnSorgula = Tema.Dugme("Gönderi Sorgula", false);
             btnEkle.Click += (s, e) => GonderiEkle();
             btnDurum.Click += (s, e) => DurumGuncelle();
-            btnSorgula.Click += (s, e) => Sorgula("");
+            btnSorgula.Click += (s, e) => Sorgula(SeciliTakipNo());
             FlowLayoutPanel dugmeler = Tema.DugmeSatiri(btnEkle, btnDurum, btnSorgula);
             dugmeler.Margin = new Padding(0, 6, 0, 10);
 
