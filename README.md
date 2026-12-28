@@ -4,7 +4,7 @@
 
 **Gönderini ekle, yola çıkar, teslim edilene kadar takip et.**
 
-Nesne Tabanlı Programlama dersi projesi
+Nesne Tabanlı Programlama (Object-Oriented Programming) dersi projesi
 
 <img src="belgeler/ana-pencere.png" alt="Ana pencere: gönderi listesi, arama ve durum süzgeci" width="800">
 
@@ -34,7 +34,7 @@ flowchart LR
 <img src="belgeler/gonderi-sorgula.png" alt="Sorgulama penceresi: gönderinin adımları ve ayrıntıları" width="520">
 </div>
 
-## 🧠 Nesne tabanlı programlama ilkeleri
+## 🧠 Nesne tabanlı programlama (OOP) ilkeleri
 
 ```mermaid
 classDiagram
@@ -83,10 +83,10 @@ classDiagram
 
 | İlke | Anlamı | Projedeki yeri |
 |---|---|---|
-| **Kalıtım** | Ortak özellikler tek sınıfta yazılır, diğerleri ondan türer | `YurticiKargo` ve `YurtdisiKargo`, `Gonderi` sınıfından türer |
-| **Soyutlama** | Ne yapılacağı belirlenir, ayrıntı alt sınıfa bırakılır | `ITakipEdilebilir` arayüzü ve soyut `Gonderi` sınıfı |
-| **Çok biçimlilik** | Aynı çağrı, nesnenin türüne göre farklı sonuç verir | `TeslimatUcreti()` yurtiçinde kilo başına 20, yurtdışında 50 lira hesaplar |
-| **Kapsülleme** | Veri dışarıdan rastgele değiştirilemez | `Durum` yalnızca `DurumGuncelle()` ile değişir, gönderi listesi dışarıya salt okunur verilir |
+| **Kalıtım** (Inheritance) | Ortak özellikler tek sınıfta yazılır, diğerleri ondan türer | `YurticiKargo` ve `YurtdisiKargo`, `Gonderi` sınıfından türer |
+| **Soyutlama** (Abstraction) | Ne yapılacağı belirlenir, ayrıntı alt sınıfa bırakılır | `ITakipEdilebilir` arayüzü (interface) ve soyut (abstract) `Gonderi` sınıfı |
+| **Çok biçimlilik** (Polymorphism) | Aynı çağrı, nesnenin türüne göre farklı sonuç verir | `TeslimatUcreti()` yurtiçinde kilo başına 20, yurtdışında 50 lira hesaplar |
+| **Kapsülleme** (Encapsulation) | Veri dışarıdan rastgele değiştirilemez | `Durum` yalnızca `DurumGuncelle()` ile değişir, gönderi listesi dışarıya salt okunur verilir |
 
 Liste, gönderinin türünü bilmeden hepsine aynı şekilde davranır:
 
