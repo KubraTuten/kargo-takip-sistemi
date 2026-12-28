@@ -8,6 +8,9 @@ namespace KargoTakip.Modeller
     /// </summary>
     public abstract class Gonderi : ITakipEdilebilir
     {
+        public const decimal EnAzAgirlik = 0.01m;
+        public const decimal EnCokAgirlik = 1000m;
+
         public string TakipNumarasi { get; }
         public Musteri Gonderen { get; }
         public string GonderenAdres { get; }
@@ -23,7 +26,8 @@ namespace KargoTakip.Modeller
         {
             if (bilgi == null) throw new ArgumentNullException(nameof(bilgi));
             if (bilgi.Gonderen == null) throw new ArgumentException("Gönderen bilgisi eksik.");
-            if (bilgi.Agirlik <= 0) throw new ArgumentException("Ağırlık sıfırdan büyük olmalı.");
+            if (bilgi.Agirlik < EnAzAgirlik || bilgi.Agirlik > EnCokAgirlik)
+                throw new ArgumentException("Ağırlık 0,01 ile 1000 kilo arasında olmalı.");
             if (!Enum.IsDefined(typeof(KargoDurum), bilgi.Durum)) throw new ArgumentException("Tanımsız kargo durumu.");
 
             TakipNumarasi = Zorunlu(bilgi.TakipNumarasi, "Takip numarası");

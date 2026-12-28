@@ -78,10 +78,6 @@ namespace KargoTakip.Formlar
             {
                 Tema.Uyar(this, hata.Message);
             }
-            catch (OverflowException)
-            {
-                Tema.Uyar(this, "Ağırlık çok büyük.");
-            }
         }
 
         private static void Satir(TableLayoutPanel duzen, Label etiket, Control kontrol)

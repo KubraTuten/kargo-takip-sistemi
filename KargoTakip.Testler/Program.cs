@@ -32,6 +32,8 @@ namespace KargoTakip.Testler
             Test("2.5 ve 2,5 aynı ağırlık okunuyor", () => Oku("2.5") == 2.5m && Oku("2,5") == 2.5m && Oku(" 3 ") == 3m);
             Test("Geçersiz ağırlıklar okunmuyor", () => new[] { "", null, "0", "-5", "abc", "1.2.3", "1,234.5" }.All(m => Oku(m) == null));
             Hata<ArgumentException>("Eksi ağırlıkla gönderi oluşturulamıyor", () => new KargoYonetici().YurticiEkle("a", "b", "c", "d", -5, "e", "f"));
+            Hata<ArgumentException>("Aşırı büyük ağırlıkla gönderi oluşturulamıyor", () => new KargoYonetici().YurticiEkle("a", "b", "c", "d", 9999999999999999999999999999m, "e", "f"));
+            Test("Ağırlık sınırları", () => Tartilir(0.01m) && Tartilir(1000m) && !Tartilir(0.004m) && !Tartilir(1000.01m));
             Hata<ArgumentException>("Boş alıcıyla gönderi oluşturulamıyor", () => new KargoYonetici().YurticiEkle("a", "b", " ", "d", 1, "e", "f"));
             Test("Başarısız ekleme listeyi değiştirmiyor", () =>
             {
@@ -113,6 +115,12 @@ namespace KargoTakip.Testler
         {
             decimal a;
             return AgirlikOkuyucu.Oku(metin, out a) ? a : (decimal?)null;
+        }
+
+        private static bool Tartilir(decimal agirlik)
+        {
+            try { new KargoYonetici().YurticiEkle("a", "b", "c", "d", agirlik, "e", "f"); return true; }
+            catch (ArgumentException) { return false; }
         }
 
         private static void Test(string ad, Func<bool> kosul)

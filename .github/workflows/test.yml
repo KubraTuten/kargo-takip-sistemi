@@ -11,3 +11,17 @@ jobs:
       - run: KargoTakip.Testler\bin\Release\KargoTakip.Testler.exe --ekran ekranlar
       - uses: actions/upload-artifact@v4
         with: { name: ekranlar, path: ekranlar }
+
+      - name: Program ikinci kez açılmıyor
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName UIAutomationClient
+          $exe = (Get-ChildItem -Recurse -Filter KargoTakip.exe KargoTakip/bin | Select-Object -First 1).FullName
+          function PencereTuru($p) { $p.Refresh(); [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle).Current.ClassName }
+          $bir = Start-Process $exe -PassThru; Start-Sleep 8
+          $iki = Start-Process $exe -PassThru; Start-Sleep 8
+          $birTur = PencereTuru $bir; $ikiTur = PencereTuru $iki
+          Stop-Process $bir, $iki
+          "Birinci: $birTur, ikinci: $ikiTur"
+          # Ileti kutusunun pencere sinifi #32770'tir.
+          if ($birTur -notlike "WindowsForms*" -or $ikiTur -ne "#32770") { exit 1 }

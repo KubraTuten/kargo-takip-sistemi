@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Threading;
 using System.Windows.Forms;
 using KargoTakip.Formlar;
 using KargoTakip.Servisler;
@@ -13,6 +14,17 @@ namespace KargoTakip
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            // Aynı anda iki pencere açılırsa biri diğerinin kayıtlarının üzerine yazar.
+            bool ilkAcilis;
+            using (new Mutex(true, "KargoTakipSistemi", out ilkAcilis))
+            {
+                if (ilkAcilis) Calistir();
+                else MessageBox.Show("Program zaten açık.", "Kargo Takip Sistemi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private static void Calistir()
+        {
             var depo = new KargoDeposu(KargoDeposu.VarsayilanDosya);
             try
             {

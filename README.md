@@ -106,7 +106,7 @@ Yalnızca kaydetme sınıfına ve ekleme penceresine o türe özel alanlar eklen
 Windows ve .NET Framework 4.7.2 gerekir. İlk açılışta örnek gönderiler görünür.
 Kayıtlar `%AppData%\KargoTakip\kargolar.xml` dosyasında tutulur; dosyayı silersen örnek gönderilerle yeniden başlar.
 
-**Testler:** `KargoTakip.Testler` projesine sağ tıklayıp *Başlangıç Projesi Olarak Ayarla* de ve **Ctrl + F5** ile çalıştır. Kuralları sınayan 16 test vardır.
+**Testler:** `KargoTakip.Testler` projesine sağ tıklayıp *Başlangıç Projesi Olarak Ayarla* de ve **Ctrl + F5** ile çalıştır. Kuralları sınayan 18 test vardır.
 
 ## 📁 Klasörler
 
