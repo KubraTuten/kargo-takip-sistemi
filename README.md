@@ -27,12 +27,20 @@ flowchart LR
 - **Gönderi ekleme:** yurtiçi için il ve ilçe, yurtdışı için ülke ve gümrük kodu alır; ücreti kendisi hesaplar.
 - **Durum güncelleme:** gönderiyi sıradaki adıma geçirir. Adım atlanamaz, teslim edilen gönderi geri alınamaz.
 - **Gönderi sorgulama:** takip numarasıyla ayrıntıyı ve aynı müşterinin diğer gönderilerini gösterir.
+- **Müşteri tanıma:** müşteri telefonuyla tanınır, aynı adı taşıyan iki kişi karışmaz.
 - **Arama ve süzme:** takip numarası, müşteri, alıcı, varış yeri veya duruma göre.
 - **Kaydetme:** gönderiler dosyaya yazılır, program kapanınca kaybolmaz.
 
-<div align="center">
-<img src="belgeler/gonderi-sorgula.png" alt="Sorgulama penceresi: gönderinin adımları ve ayrıntıları" width="520">
-</div>
+<table align="center">
+<tr>
+<th>Gönderi ekleme</th>
+<th>Gönderi sorgulama</th>
+</tr>
+<tr>
+<td><img src="belgeler/gonderi-ekle.png" alt="Gönderi ekleme penceresi: gönderen, telefon, alıcı, varış yeri ve ağırlık alanları" width="380"></td>
+<td><img src="belgeler/gonderi-sorgula.png" alt="Sorgulama penceresi: gönderinin adımları ve ayrıntıları" width="420"></td>
+</tr>
+</table>
 
 ## 🧠 Nesne tabanlı programlama (OOP) ilkeleri
 
@@ -63,6 +71,7 @@ classDiagram
     class Musteri {
         +Numara
         +Ad
+        +Telefon
     }
     class KargoYonetici {
         +YurticiEkle()
@@ -106,7 +115,7 @@ Yalnızca kaydetme sınıfına ve ekleme penceresine o türe özel alanlar eklen
 Windows ve .NET Framework 4.7.2 gerekir. İlk açılışta örnek gönderiler görünür.
 Kayıtlar `%AppData%\KargoTakip\kargolar.xml` dosyasında tutulur; dosyayı silersen örnek gönderilerle yeniden başlar.
 
-**Testler:** `KargoTakip.Testler` projesine sağ tıklayıp *Başlangıç Projesi Olarak Ayarla* de ve **Ctrl + F5** ile çalıştır. Kuralları sınayan 18 test vardır.
+**Testler:** `KargoTakip.Testler` projesine sağ tıklayıp *Başlangıç Projesi Olarak Ayarla* de ve **Ctrl + F5** ile çalıştır. Kuralları sınayan 23 test vardır.
 
 ## 📁 Klasörler
 
@@ -120,7 +129,6 @@ Kayıtlar `%AppData%\KargoTakip\kargolar.xml` dosyasında tutulur; dosyayı sile
 ## ⚠️ Projenin sınırlılıkları
 
 - Tek bilgisayarda ve tek kullanıcıyla çalışır; ağ üzerinden paylaşım ve kullanıcı girişi yoktur.
-- Müşteriler adlarına göre tanınır. Aynı adı taşıyan iki kişi tek müşteri sayılır.
 - Gönderi silme ve bilgilerini düzenleme yoktur.
 - Ücretler örnektir. Başlangıçtaki kişiler ve gönderiler kurgusaldır.
 

@@ -45,6 +45,7 @@
     <Compile Include="Modeller\ITakipEdilebilir.cs" />
     <Compile Include="Modeller\KargoDurum.cs" />
     <Compile Include="Modeller\Musteri.cs" />
+    <Compile Include="Modeller\Telefon.cs" />
     <Compile Include="Modeller\YurtdisiKargo.cs" />
     <Compile Include="Modeller\YurticiKargo.cs" />
     <Compile Include="Program.cs" />

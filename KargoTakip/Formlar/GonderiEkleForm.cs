@@ -11,6 +11,7 @@ namespace KargoTakip.Formlar
         private readonly KargoYonetici yonetici;
         private readonly ComboBox cmbTur = Tema.Secim(280, "Yurtiçi", "Yurtdışı");
         private readonly TextBox txtGonderenAd = Tema.Kutu(280);
+        private readonly TextBox txtGonderenTelefon = Tema.Kutu(280);
         private readonly TextBox txtGonderenAdres = Tema.Kutu(280);
         private readonly TextBox txtAliciAd = Tema.Kutu(280);
         private readonly TextBox txtAliciAdres = Tema.Kutu(280);
@@ -30,6 +31,7 @@ namespace KargoTakip.Formlar
             var duzen = new TableLayoutPanel { AutoSize = true, ColumnCount = 2, Padding = new Padding(22, 18, 22, 18) };
             Satir(duzen, Tema.Etiket("Gönderi türü"), cmbTur);
             Satir(duzen, Tema.Etiket("Gönderen adı"), txtGonderenAd);
+            Satir(duzen, Tema.Etiket("Gönderen telefonu"), txtGonderenTelefon);
             Satir(duzen, Tema.Etiket("Gönderen adresi"), txtGonderenAdres);
             Satir(duzen, Tema.Etiket("Alıcı adı"), txtAliciAd);
             Satir(duzen, Tema.Etiket("Alıcı adresi"), txtAliciAdres);
@@ -70,8 +72,8 @@ namespace KargoTakip.Formlar
             try
             {
                 YeniGonderi = YurticiMi
-                    ? yonetici.YurticiEkle(txtGonderenAd.Text, txtGonderenAdres.Text, txtAliciAd.Text, txtAliciAdres.Text, agirlik, txtEk1.Text, txtEk2.Text)
-                    : yonetici.YurtdisiEkle(txtGonderenAd.Text, txtGonderenAdres.Text, txtAliciAd.Text, txtAliciAdres.Text, agirlik, txtEk1.Text, txtEk2.Text);
+                    ? yonetici.YurticiEkle(txtGonderenAd.Text, txtGonderenTelefon.Text, txtGonderenAdres.Text, txtAliciAd.Text, txtAliciAdres.Text, agirlik, txtEk1.Text, txtEk2.Text)
+                    : yonetici.YurtdisiEkle(txtGonderenAd.Text, txtGonderenTelefon.Text, txtGonderenAdres.Text, txtAliciAd.Text, txtAliciAdres.Text, agirlik, txtEk1.Text, txtEk2.Text);
                 DialogResult = DialogResult.OK;
             }
             catch (ArgumentException hata)

@@ -68,7 +68,7 @@ namespace KargoTakip.Servisler
                 new XAttribute("durum", g.Durum.ToString()),
                 new XAttribute("tarih", g.GonderimTarihi.ToString("s", CultureInfo.InvariantCulture)),
                 new XAttribute("agirlik", g.Agirlik.ToString(CultureInfo.InvariantCulture)),
-                new XElement("gonderen", new XAttribute("musteriNo", g.Gonderen.Numara), new XAttribute("ad", g.Gonderen.Ad), new XAttribute("adres", g.GonderenAdres)),
+                new XElement("gonderen", new XAttribute("musteriNo", g.Gonderen.Numara), new XAttribute("ad", g.Gonderen.Ad), new XAttribute("telefon", g.Gonderen.Telefon), new XAttribute("adres", g.GonderenAdres)),
                 new XElement("alici", new XAttribute("ad", g.AliciAd), new XAttribute("adres", g.AliciAdres)));
 
             if (g is YurticiKargo yurtici)
@@ -86,7 +86,7 @@ namespace KargoTakip.Servisler
             string musteriNo = Oznitelik(gonderen, "musteriNo");
             Musteri musteri;
             if (!musteriler.TryGetValue(musteriNo, out musteri))
-                musteriler[musteriNo] = musteri = new Musteri(musteriNo, Oznitelik(gonderen, "ad"));
+                musteriler[musteriNo] = musteri = new Musteri(musteriNo, Oznitelik(gonderen, "ad"), (string)gonderen.Attribute("telefon"));
 
             var bilgi = new GonderiBilgisi
             {

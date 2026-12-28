@@ -16,16 +16,16 @@ namespace KargoTakip.Servisler
         public IReadOnlyList<Gonderi> Gonderiler => gonderiler.AsReadOnly();
         public IReadOnlyList<Musteri> Musteriler => musteriler.AsReadOnly();
 
-        public Gonderi YurticiEkle(string gonderenAd, string gonderenAdres, string aliciAd, string aliciAdres,
+        public Gonderi YurticiEkle(string gonderenAd, string gonderenTelefon, string gonderenAdres, string aliciAd, string aliciAdres,
                                    decimal agirlik, string il, string ilce)
         {
-            return Ekle(new YurticiKargo(BilgiHazirla(gonderenAd, gonderenAdres, aliciAd, aliciAdres, agirlik), il, ilce));
+            return Ekle(new YurticiKargo(BilgiHazirla(gonderenAd, gonderenTelefon, gonderenAdres, aliciAd, aliciAdres, agirlik), il, ilce));
         }
 
-        public Gonderi YurtdisiEkle(string gonderenAd, string gonderenAdres, string aliciAd, string aliciAdres,
+        public Gonderi YurtdisiEkle(string gonderenAd, string gonderenTelefon, string gonderenAdres, string aliciAd, string aliciAdres,
                                     decimal agirlik, string ulke, string gumrukKodu)
         {
-            return Ekle(new YurtdisiKargo(BilgiHazirla(gonderenAd, gonderenAdres, aliciAd, aliciAdres, agirlik), ulke, gumrukKodu));
+            return Ekle(new YurtdisiKargo(BilgiHazirla(gonderenAd, gonderenTelefon, gonderenAdres, aliciAd, aliciAdres, agirlik), ulke, gumrukKodu));
         }
 
         /// <summary>Hazır bir gönderiyi listeye alır. Aynı takip numarası ikinci kez eklenemez.</summary>
@@ -51,12 +51,12 @@ namespace KargoTakip.Servisler
             return gonderiler.Where(g => g.Gonderen.Numara == musteriNumarasi).ToList().AsReadOnly();
         }
 
-        private GonderiBilgisi BilgiHazirla(string gonderenAd, string gonderenAdres, string aliciAd, string aliciAdres, decimal agirlik)
+        private GonderiBilgisi BilgiHazirla(string gonderenAd, string gonderenTelefon, string gonderenAdres, string aliciAd, string aliciAdres, decimal agirlik)
         {
             return new GonderiBilgisi
             {
                 TakipNumarasi = "T" + SiradakiNumara(gonderiler.Select(g => g.TakipNumarasi), IlkNumara),
-                Gonderen = MusteriBulVeyaOlustur(gonderenAd),
+                Gonderen = MusteriBulVeyaOlustur(gonderenAd, gonderenTelefon),
                 GonderenAdres = gonderenAdres,
                 AliciAd = aliciAd,
                 AliciAdres = aliciAdres,
@@ -64,10 +64,16 @@ namespace KargoTakip.Servisler
             };
         }
 
-        private Musteri MusteriBulVeyaOlustur(string ad)
+        /// <summary>Müşteri telefonuyla tanınır; aynı adı taşıyan iki kişi karışmaz.</summary>
+        private Musteri MusteriBulVeyaOlustur(string ad, string telefon)
         {
-            return musteriler.FirstOrDefault(m => TurkceMetin.Esit(m.Ad, ad))
-                ?? new Musteri("M" + SiradakiNumara(musteriler.Select(m => m.Numara), 1), ad);
+            if (string.IsNullOrWhiteSpace(telefon)) throw new ArgumentException("Gönderen telefonu boş olamaz.");
+            var yeni = new Musteri("M" + SiradakiNumara(musteriler.Select(m => m.Numara), 1), ad, telefon);
+            Musteri kayitli = musteriler.FirstOrDefault(m => m.Telefon == yeni.Telefon);
+            if (kayitli == null) return yeni;
+            if (!TurkceMetin.Esit(kayitli.Ad, yeni.Ad))
+                throw new ArgumentException($"Bu telefon {kayitli.Ad} adına kayıtlı. Adı veya telefonu kontrol edin.");
+            return kayitli;
         }
 
         /// <summary>Kullanılan en büyük numaranın bir fazlası; böylece aynı numara iki kez verilmez.</summary>

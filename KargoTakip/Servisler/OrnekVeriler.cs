@@ -8,10 +8,10 @@ namespace KargoTakip.Servisler
         public static KargoYonetici Olustur()
         {
             var y = new KargoYonetici();
-            Gonderi g1 = y.YurticiEkle("Ahmet Yılmaz", "Ankara", "Mehmet Demir", "Moda Caddesi 12", 2.5m, "İstanbul", "Kadıköy");
-            y.YurticiEkle("Ayşe Kaya", "İzmir", "Fatma Öz", "Çiçek Sokak 4", 1.8m, "Bursa", "Osmangazi");
-            Gonderi g3 = y.YurtdisiEkle("Ali Veli", "İstanbul", "John Smith", "New York", 3.2m, "ABD", "US001");
-            y.YurtdisiEkle("Ahmet Yılmaz", "Ankara", "Marie Dupont", "Paris", 1.5m, "Fransa", "FR002");
+            Gonderi g1 = y.YurticiEkle("Ahmet Yılmaz", "0500 000 00 01", "Ankara", "Mehmet Demir", "Moda Caddesi 12", 2.5m, "İstanbul", "Kadıköy");
+            y.YurticiEkle("Ayşe Kaya", "0500 000 00 02", "İzmir", "Fatma Öz", "Çiçek Sokak 4", 1.8m, "Bursa", "Osmangazi");
+            Gonderi g3 = y.YurtdisiEkle("Ali Veli", "0500 000 00 03", "İstanbul", "John Smith", "New York", 3.2m, "ABD", "US001");
+            y.YurtdisiEkle("Ahmet Yılmaz", "0500 000 00 01", "Ankara", "Marie Dupont", "Paris", 1.5m, "Fransa", "FR002");
             g1.DurumGuncelle(KargoDurum.Yolda);
             g3.DurumGuncelle(KargoDurum.Yolda);
             g3.DurumGuncelle(KargoDurum.TeslimEdildi);

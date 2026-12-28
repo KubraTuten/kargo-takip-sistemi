@@ -93,6 +93,7 @@ namespace KargoTakip.Formlar
             var satirlar = new Dictionary<string, string>
             {
                 { "Gönderen", g.Gonderen.Ad + " (müşteri no " + g.Gonderen.Numara + "), " + g.GonderenAdres },
+                { "Telefon", g.Gonderen.Telefon == "" ? "Kayıtlı değil" : Telefon.Goster(g.Gonderen.Telefon) },
                 { "Alıcı", g.AliciAd + ", " + g.AliciAdres },
                 { "Tür ve varış", g.Tur + ", " + g.Varis },
                 { "Ağırlık", g.Agirlik.ToString("0.##") + " kg" },
