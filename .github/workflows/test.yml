@@ -1,0 +1,13 @@
+name: Testler
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild KargoTakip.sln /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
+      - run: KargoTakip.Testler\bin\Release\KargoTakip.Testler.exe
+      - run: KargoTakip.Testler\bin\Release\KargoTakip.Testler.exe --ekran ekranlar
+      - uses: actions/upload-artifact@v4
+        with: { name: ekranlar, path: ekranlar }
